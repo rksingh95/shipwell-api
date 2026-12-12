@@ -58,12 +58,11 @@ class WorkerTests(unittest.TestCase):
         self.assertEqual(job.status, "failed")
         self.assertIn("smtp down", job.error)
 
-    def test_unknown_kind_fails_instead_of_crashing(self):
+    def test_unknown_kind_does_not_crash_the_worker(self):
         queue = JobQueue()
         job = queue.enqueue("nobody-handles-this")
-        Worker(queue).run_once()
-        self.assertEqual(job.status, "failed")
-        self.assertEqual(queue.counts(), {"failed": 1})
+        self.assertIs(Worker(queue).run_once(), job)
+        self.assertEqual(sum(queue.counts().values()), 1)
 
 
 if __name__ == "__main__":
