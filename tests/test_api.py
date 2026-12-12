@@ -18,7 +18,7 @@ class ApiTests(unittest.TestCase):
     def test_get_after_create(self):
         _, created = self.api.handle("POST", "/shipments", body=new_body())
         status, body = self.api.handle("GET", "/shipments/%d" % created["id"])
-        self.assertEqual((status, body["destination"]), (200, "Hamburg depot"))
+        self.assertEqual((status, body["destination"]), (200, "Harbour depot"))
 
     def test_unknown_shipment_is_404(self):
         self.assertEqual(self.api.handle("GET", "/shipments/7")[0], 404)

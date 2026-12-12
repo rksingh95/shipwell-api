@@ -19,7 +19,7 @@ class ServerSmokeTest(unittest.TestCase):
             base = "http://127.0.0.1:%d" % server.server_address[1]
             req = urllib.request.Request(
                 base + "/shipments",
-                data=json.dumps({"destination": "Kiel", "weight_kg": 1.5}).encode(),
+                data=json.dumps({"destination": "North Pier", "weight_kg": 1.5}).encode(),
                 method="POST",
             )
             with urllib.request.urlopen(req) as resp:

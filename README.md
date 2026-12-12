@@ -40,7 +40,7 @@ It listens on `127.0.0.1:8080`. Data lives in memory and disappears when you sto
 Example:
 
 ```
-curl -s -X POST localhost:8080/shipments -d '{"destination": "Hamburg depot", "weight_kg": 2.5}'
+curl -s -X POST localhost:8080/shipments -d '{"destination": "Harbour depot", "weight_kg": 2.5}'
 ```
 
 ## How the code is laid out

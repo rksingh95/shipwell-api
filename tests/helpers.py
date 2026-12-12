@@ -15,6 +15,6 @@ def make_api():
 
 
 def new_body(**overrides):
-    body = {"destination": "Hamburg depot", "weight_kg": 2.5}
+    body = {"destination": "Harbour depot", "weight_kg": 2.5}
     body.update(overrides)
     return body

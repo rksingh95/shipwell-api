@@ -7,8 +7,8 @@ from tests.helpers import new_body
 
 class ValidationTests(unittest.TestCase):
     def test_valid_body_is_cleaned(self):
-        clean = validate_new_shipment(new_body(destination="  Bremen  ", weight_kg=3))
-        self.assertEqual(clean, {"destination": "Bremen", "weight_kg": 3.0, "eta": None})
+        clean = validate_new_shipment(new_body(destination="  Dockside  ", weight_kg=3))
+        self.assertEqual(clean, {"destination": "Dockside", "weight_kg": 3.0, "eta": None})
 
     def test_body_must_be_an_object(self):
         with self.assertRaises(ApiError) as ctx:
